@@ -44,3 +44,12 @@ Format: Context → Decision → Consequences. Add new ADRs at the bottom and ne
   2. The service can run either directly from the terminal via `./worker/llm/run.sh` or inside Docker via `docker-compose.local-ai.yml`.
   3. Configurable via `LLM_BASE_URL` with backward compatibility for remote omlx servers when desired.
 
+## ADR-010 Standardize on `timedrift_llm` & Multi-VPS Tailscale Deployment — Accepted
+- Context: `omlx` (with large models like `Qwen3.5-4B-3D-Coder` and `gemma-4-12b-4bit`) was removed from production configuration. Production runs across multiple VPS nodes (`viecnho` for web, `tech42vn` for AI workers) connected over Tailscale Mesh.
+- Decision:
+  1. Remove `omlx` hardcoded models from Scene Studio and standardize 100% on `timedrift_llm` (`Qwen2.5-Coder-1.5B-Instruct-Q4_K_M.gguf`, model ID `default`) via dynamic `/api/admin/models` discovery.
+  2. Deploy `timedrift_web` on `viecnho` (`https://timedrift.duckdns.org`) and `timedrift_llm` + `timedrift_music` on `tech42vn` (`100.100.91.61`), communicating over Tailscale.
+- Consequences:
+  1. Consistent, predictable CPU inference (~14s per scene generation) with no external LAN dependency.
+  2. Production deployment details and troubleshooting are maintained in `docs/ops/DEPLOYMENT.md`.
+

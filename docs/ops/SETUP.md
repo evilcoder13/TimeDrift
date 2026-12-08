@@ -49,6 +49,6 @@ docker compose -f docker-compose.local-ai.yml up -d
 ```
 
 ## Ops
+- Production & Multi-VPS Deployment: see [docs/ops/DEPLOYMENT.md](./DEPLOYMENT.md).
 - Backup: nightly copy of `data/timedrift.db` + `storage/` (task OPS-3).
-- Deploy target: single Linux box / Docker Compose (web + worker). TBD in OPS-2.
 - `.gitignore`: `storage/`, `data/`, `.env`, `.venv/`, `captures/`.
